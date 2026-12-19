@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Professional Safety Card Studio</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div><strong>Professional Safety Card Studio</strong><small>Single-user card editor · Front / Back · Live preview</small></div><div class="top-actions"><button id="saveProject">Save project</button><button id="loadProject">Load project</button><button id="exportPng">Export PNG</button><button id="exportPdf">Print / PDF</button></div></header>
+<main>
+<aside class="panel">
+<h2>Card content</h2>
+<div class="tabs"><button class="active" data-side="front">Front side</button><button data-side="back">Back side</button></div>
+<label>Template<select id="template"><option value="mint">Template 1 — Inspectify (portrait)</option><option value="navy">Template 2 — UV Gulf (portrait)</option><option value="white">Template 3 — TÜV SÜD style (portrait)</option></select></label>
+<label>Organization<input id="org" value="YOUR ORGANIZATION"></label>
+<label>Card title<input id="cardTitle" value="SAFETY TRAINING CARD"></label>
+<div class="two"><label>Card number<input id="cardNo" value="CARD-0001"></label><label>Category / role<input id="role" value="RIGGER LEVEL II"></label></div>
+<label>Person name<input id="person" value="FULL NAME"></label>
+<div class="two"><label>ID / Passport<input id="idno" value="ID-000000"></label><label>Employee no.<input id="employee" value="EMP-000"></label></div>
+<label>Company<input id="company" value="COMPANY NAME"></label>
+<div class="two"><label>Issue date<input id="issue" type="date"></label><label>Expiry date<input id="expiry" type="date"></label></div>
+<label>Project / worksite<input id="project" value="PROJECT / WORKSITE"></label>
+<label>Trainer / examiner<input id="examiner" value="AUTHORIZED EXAMINER"></label>
+<label>Front subtitle<input id="subtitle" value="Training & Competency Identification"></label>
+<label>Back instructions / notes<textarea id="backText">This card remains the property of the issuing organization. Verify the holder's record with the issuer.</textarea></label>
+<label>Footer / disclaimer<input id="footer" value="Verify card status with the issuing organization"></label>
+<hr><h3>Images & verification</h3>
+<label>Person photo<input type="file" id="photo" accept="image/*"></label>
+<label>Company logo<input type="file" id="logo" accept="image/*"></label>
+<label>Seal / stamp image<input type="file" id="seal" accept="image/*"></label>
+<label>Signature (draw below)</label><canvas id="signaturePad" width="600" height="180"></canvas><div class="two"><button id="clearSig" class="muted">Clear signature</button><button id="undoSig" class="muted">Undo stroke</button></div>
+<label>Official verification URL<input id="verify" placeholder="https://issuer.example/verify/record"></label>
+<p class="hint">QR code links to the URL entered above. A URL alone does not prove that a qualification is valid; the issuer's verification record is authoritative.</p>
+<hr><h3>Issuing & approval</h3>
+<label>Card status<select id="cardStatus"><option value="draft">Draft — not issued</option><option value="pending">Pending review</option><option value="approved">Approved by issuer</option><option value="revoked">Revoked</option></select></label>
+<label>Approved by<input id="approvedBy" placeholder="Authorized issuer name"></label>
+<label>Approval reference<input id="approvalRef" placeholder="Internal approval / register number"></label>
+<p class="hint">Approved status is a local design setting in this static version. For public QR verification, connect a secure issuer database and verification page before issuing cards.</p>
+<hr><h3>Appearance</h3>
+<div class="two"><label>Accent color<input id="accent" type="color" value="#159b83"></label><label>Text color<input id="ink" type="color" value="#17283c"></label></div>
+<div class="two"><label>Background<input id="paper" type="color" value="#f7fbfa"></label><label>Font size<input id="fontSize" type="range" min="10" max="22" value="13"></label></div>
+<label>Photo position<select id="photoPosition"><option value="right">Right side</option><option value="left">Left side</option></select></label>
+<button id="reset" class="muted full">Reset editor</button>
+</aside>
+<section class="preview-area"><div class="preview-head"><div><h2>Live preview</h2><small id="sideLabel">Template 1 · Front · 1224 × 768 reference ratio</small></div><span id="validity" class="status">SAMPLE · NOT VERIFIED</span></div>
+<div class="stage"><article id="card" class="card mint">
+<div class="card-top"><img id="vLogo" class="logo hidden"><div class="orgblock"><div id="vOrg">YOUR ORGANIZATION</div><small id="vSubtitle">Training & Competency Identification</small></div><div class="topmark">SAFETY</div></div>
+<div id="frontContent" class="front-content"><div class="data">
+<div class="main-title" id="vTitle">SAFETY TRAINING CARD</div>
+<div class="person-name" id="vPerson">FULL NAME</div>
+<div class="role" id="vRole">RIGGER LEVEL II</div>
+<div class="grid-data"><div><b>CARD NO.</b><span id="vCardNo">CARD-0001</span></div><div><b>ID / PASSPORT</b><span id="vId">ID-000000</span></div><div><b>EMPLOYEE NO.</b><span id="vEmployee">EMP-000</span></div><div><b>COMPANY</b><span id="vCompany">COMPANY NAME</span></div><div><b>PROJECT / WORKSITE</b><span id="vProject">PROJECT / WORKSITE</span></div><div><b>ISSUED</b><span id="vIssue">—</span></div><div><b>EXPIRES</b><span id="vExpiry">—</span></div><div><b>EXAMINER</b><span id="vExaminer">AUTHORIZED EXAMINER</span></div></div>
+</div><div class="photo-wrap"><img id="vPhoto" alt="Person photo"><div class="photo-placeholder" id="photoPlaceholder">PHOTO</div></div></div>
+<div id="backContent" class="back-content hidden"><h3>IMPORTANT INFORMATION</h3><p id="vBackText"></p><div class="back-bottom"><div><b>HOLDER SIGNATURE</b><img id="vSignature" alt="Signature"></div><img id="vSeal" class="seal hidden" alt="Seal"></div></div>
+<div class="card-bottom"><div class="qrbox"><div id="qrcode"></div></div><div class="bottom-copy"><b id="vFooter">Verify card status with the issuing organization</b><small id="vVerify">QR verification unavailable until issuer URL is entered.</small></div><div class="signature-mini"><small>AUTHORIZED SIGNATURE</small><img id="vSigMini" alt=""></div></div>
+<div class="watermark" id="watermark">SAMPLE · NOT VERIFIED</div>
+</article></div>
+<p class="hint">এটি ডিজাইন/প্রিভিউ টুল। এটি নিজে কোনো প্রশিক্ষণ, যোগ্যতা বা সার্টিফিকেট ইস্যু/নবায়ন/যাচাই করে না।</p>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="local-db.js"></script><script src="app.js"></script></body></html>

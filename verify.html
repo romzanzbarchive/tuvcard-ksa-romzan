@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safety Card Verification</title><style>
+*{box-sizing:border-box}body{margin:0;padding:24px 14px;background:#eef3f7;color:#17283c;font:15px Arial,sans-serif}
+main{max-width:620px;margin:5vh auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 12px 38px #102a4318}
+header{background:#102e50;color:#fff;padding:24px;text-align:center}header .shield{font-size:30px}header h1{font-size:21px;margin:8px 0 5px}header p{margin:0;color:#d4e4f2;font-size:13px}
+.content{padding:22px}.status{padding:15px;border-radius:10px;font-weight:700;text-align:center;background:#edf2f6;color:#41546a;margin-bottom:18px}
+.status.valid{background:#e5f7ec;color:#08783c}.status.expired,.status.revoked{background:#fff0ed;color:#b42318}.status.pending{background:#fff7df;color:#8a5a00}
+.person{display:flex;gap:15px;align-items:center;margin-bottom:18px}.person img{width:88px;height:104px;object-fit:cover;border-radius:9px;background:#edf2f6}.person h2{font-size:19px;margin:0 0 5px}.person p{margin:0;color:#62748a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.row{padding:12px 0;border-bottom:1px solid #e8edf2;min-width:0}.row b{display:block;color:#708095;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}.row span{overflow-wrap:anywhere}
+.note{font-size:12px;color:#66788c;line-height:1.5;margin:18px 0 0}footer{background:#102e50;color:#dce8f3;padding:16px;text-align:center;font-size:12px}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.person img{width:76px;height:92px}}
+</style></head><body><main><header><div class="shield">🛡️</div><h1>Professional Safety Card System</h1><p>TRAIN · CERTIFY · VERIFY</p></header><section class="content">
+<div id="status" class="status">Checking issuer record…</div><div id="person" class="person" hidden><img id="photo" alt="Card holder"><div><h2 id="holder"></h2><p id="course"></p></div></div><div id="details" class="grid"></div>
+<p class="note">This result is retrieved from the issuing organization's online record. If any information appears incorrect, contact the issuer.</p></section><footer>Thank you for verifying · Stay Safe &amp; Compliant</footer></main>
+<script>
+(async()=>{const n=new URLSearchParams(location.search).get('card'),s=document.getElementById('status'),d=document.getElementById('details');if(!n){s.textContent='CARD NUMBER MISSING';return}
+try{const r=await fetch('/api/verify?card='+encodeURIComponent(n));const x=await r.json();s.textContent=x.status||'UNABLE TO VERIFY';s.className='status '+String(x.status||'').toLowerCase();if(!r.ok)return;
+document.getElementById('person').hidden=false;document.getElementById('holder').textContent=x.holder_name||'Card holder';document.getElementById('course').textContent=x.course_name||'';
+if(x.photo_url){document.getElementById('photo').src=x.photo_url}else{document.getElementById('photo').hidden=true}
+const fields=[['Card number',x.card_number],['Company',x.company_name],['Issue date',x.issue_date],['Expiry date',x.expiry_date],['Approval reference',x.approval_reference]];
+for(const [k,v] of fields){if(!v)continue;const row=document.createElement('div');row.className='row';const b=document.createElement('b');b.textContent=k;const span=document.createElement('span');span.textContent=v;row.append(b,span);d.append(row)}
+}catch(e){s.textContent='VERIFICATION SERVICE UNAVAILABLE'}})();
+</script></body></html>
